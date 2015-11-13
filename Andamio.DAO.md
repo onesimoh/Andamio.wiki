@@ -45,7 +45,7 @@ var query = DAO.For<Person>().Query()
     .WhereIf(!gender.IsNullOrBlank(), match => match.Gender.Equals(gender))
     .WhereIf(height.HasValue, match => match.Height >= height);
 
-SearchPageSettings pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
+var pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
 People people = DAO.For<Person>().Search(query, p => p.Surname, pageSettings);
 
 Console.WriteLine("TotalCount: {0}", pageSettings.TotalCount);
