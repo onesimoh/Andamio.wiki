@@ -20,11 +20,11 @@ DAO.For<Person>().Many(match => match.Age > 21);
 ```
 **Retrieving a single entity based on a predicate**
 ```c#
-DAO.For<Person>().Single(match => match.Snn == “111-22-3333”);
+DAO.For<Person>().Single(match => match.Surname == “Daniels”);
 ```
 **Retrieving an entity for a given Key**
 ```c#
-DAO.For<Person>().WithKey(Guid.Parse(...));
+DAO.For<Person>().WithKey(Guid.Parse("8EDF03C9-5A73-BAD0-90ED-AAC539368363"));
 ```
 **Deleting an entity**
 ```c#
@@ -36,12 +36,17 @@ DAO.For<Person>().Delete(person)
 Andamio.DAO allows you to build a data query from specified criteria. This functionality can be leveraged to provide advanced search capabilities in your code. Query construction will also allow for pagination and provide all the calculations for you regarding total number of pages and total results.
 
 ```c#
-var query = DAO.For<Person>().Query().Where(match => match.Gender == "Male")
-    .WhereIf(height.HasValue, match.Height >= height)
-    .WhereIf(age.HasValue, match.Age >= age);
+var query = DAO.For<Person>().Query()
+    .WhereIf(!name.IsNullOrBlank(), match => match.Name.StartsWith(name))
+    .WhereIf(!surname.IsNullOrBlank(), match => match.Surname.StartsWith(surname))
+    .WhereIf(!city.IsNullOrBlank(), match => match.City.StartsWith(city))
+    .WhereIf(!country.IsNullOrBlank(), match => match.Country.StartsWith(country))
+    .WhereIf(!region.IsNullOrBlank(), match => match.Region.StartsWith(region))
+    .WhereIf(!gender.IsNullOrBlank(), match => match.Gender.Equals(gender))
+    .WhereIf(height.HasValue, match => match.Height >= height);
 
-SearchPageSettings pageSettings = new SearchPageSettings(pageSize: 50);
-var searchResults = DAO.For<Person>().Search(query, sort: person => person.FullName, pageSettings);
+SearchPageSettings pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
+People people = DAO.For<Person>().Search(query, p => p.Surname, pageSettings);
 
 Console.WriteLine("TotalCount: {0}", pageSettings.TotalCount);
 Console.WriteLine("IndexStart: {0}", pageSettings.IndexStart);
@@ -49,5 +54,5 @@ Console.WriteLine("IndexEnd: {0}", pageSettings.IndexEnd);
 Console.WriteLine("PageCount: {0}", pageSettings.PageCount);
 Console.WriteLine("Skip: {0}", pageSettings.Skip);
 
-searchResults.ForEach(person => Console.WriteLine(person));
+people.ForEach(person => Console.WriteLine(person.Name));
 ```
