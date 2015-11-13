@@ -1,5 +1,3 @@
-## Andamio.DAO
-
 Andamio.DAO is a data framework that strives to be agnostic but for for the time being only supports Entity Framework; however, additional development efforts may be incurred to support other ORMs such as NHibernate.
 
 Andamio.DAO is based on the Data Access Objects (DAO) pattern and it provides an abstraction over data manipulation to handle all SCRUDL operations in a Fluent approach in a manner that subscribes to the Single Responsibility Principle, which helps eliminate some of the guessing that may take place when deciding where to implement certain functionality by defining clear Separation of Concerns (SoC). 
