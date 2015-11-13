@@ -7,3 +7,26 @@ Each Table or View in the database is mapped to a Data Entity in the Domain Mode
 [Entities and the Domain Model](http://en.wikipedia.org/wiki/Single_responsibility_principle), the Entities defined in the Domain Model should provide a direct mapping to each defined Table and View in the Data Model. The fields Entities should map to each Table Column for the table in the database, entities should also provide access to the various complex relationships that may exist between the Entities, for example for 1..1, 1..*, *..* .
 
 Andamio.DAO is designed to support all types of data cardinality, relationships can be established as one-to-one, one-to-many, or many-to-many. In addition, the state of a particular relationship may be interrogated to determine if it might be stale and needs reloading or if it needs to be retrieved from storage.
+
+### Basic Functionality
+
+**Retrieving all Entities**
+```c#
+DAO.For<Person>().All()
+```
+**Retrieving a group of entities based on a predicate**
+```c#
+DAO.For<Person>().Many(match => match.Age > 21);
+```
+**Retrieving a single entity based on a predicate**
+```c#
+DAO.For<Person>().Single(match => match.Snn == “111-22-3333”);
+```
+**Retrieving an entity for a given Key**
+```c#
+DAO.For<Person>().WithKey(Guid.Parse(...));
+```
+**Deleting an entity**
+```c#
+DAO.For<Person>().Delete(person)
+```
