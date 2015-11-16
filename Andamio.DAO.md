@@ -48,10 +48,10 @@ var query = DAO.For<Person>().Query()
 var pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
 People people = DAO.For<Person>().Search(query, p => p.Surname, pageSettings);
 
-Console.WriteLine("TotalCount: {0}", pageSettings.TotalCount);
-Console.WriteLine("IndexStart: {0}", pageSettings.IndexStart);
-Console.WriteLine("IndexEnd: {0}", pageSettings.IndexEnd);
-Console.WriteLine("PageCount: {0}", pageSettings.PageCount);
+Console.WriteLine("Total-Count: {0}", pageSettings.TotalCount);
+Console.WriteLine("Index-Start: {0}", pageSettings.IndexStart);
+Console.WriteLine("Index-End: {0}", pageSettings.IndexEnd);
+Console.WriteLine("Page-Count: {0}", pageSettings.PageCount);
 Console.WriteLine("Skip: {0}", pageSettings.Skip);
 
 people.ForEach(person => Console.WriteLine(person.Name));
