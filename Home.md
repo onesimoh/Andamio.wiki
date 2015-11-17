@@ -9,15 +9,9 @@ Andamio Framework offers a multitude of utilities and modules intended to be use
 
 #### Modules
 
-[[Andamio.Core]]
+**Andamio.Core**
 
 [[Andamio.DAO]]
-
-[[Andamio.Log]]
-
-**Andamio.Security**
-
-**Andamio.Pdf**
 
 
 
