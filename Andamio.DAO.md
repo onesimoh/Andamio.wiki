@@ -56,3 +56,41 @@ Console.WriteLine("Skip: {0}", pageSettings.Skip);
 
 people.ForEach(person => Console.WriteLine(person.Name));
 ```
+
+## Configuration
+
+### Simple Configuration
+```c#
+public class SampleDbContext : DbContext
+{
+    #region Constructors
+    public SampleDbContext() : base()
+    {
+        Configuration.LazyLoadingEnabled = false;
+        Configuration.AutoDetectChangesEnabled = false;
+        Database.SetInitializer<MusicLabelContext>(null);
+        string connection = DbConnectionStringSettings.FromName(Connection Name).ConnectionString;
+        Database.Connection.ConnectionString = connection;
+    }
+
+    #endregion
+
+    #region Model Builder
+    protected override void OnModelCreating(DbModelBuilder modelBuilder)
+    {
+        modelBuilder.Configurations.Add<Person>(new PeopleMappings());
+        
+        base.OnModelCreating(modelBuilder);
+    }
+
+    #endregion
+}
+
+```
+
+
+
+```c#
+DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name_);
+DAO.Configuration.CommandTimeout = 120;
+```
