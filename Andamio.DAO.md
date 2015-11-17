@@ -111,7 +111,7 @@ var people = DAO.For<Person>().Where(match => match.City == "Berlin"
 ```
 
 ### Global Connection Settings
-This example provides a higher degree of flexibility by allowing you to specify the connection globally for all DAO’s. This approach is in fact very pragmatic, if nothing else, it’s not unusual for applications of medium to large complexity to have various connections references. However, this particular approach illustrates what I consider to be a very practical use case where only once connection for the application is required. If it’s common to come across applications that require several database connections. It is also not unusual to find applications where one database connection should suffice. In this case the **DbContext** will be auto-resolved at execution time.
+This example provides a higher degree of flexibility by allowing you to specify the connection globally for all DAO’s. This approach is in fact very pragmatic, if nothing else, it’s not unusual for applications of medium to large complexity to have various connections references. However, this particular approach illustrates what I consider to be a very practical use case where only once connection for the application is required. If it’s common to come across applications that require several database connections. It is also not unusual to find applications where one database connection should suffice. In this case, this approach will most likely work just fine.
 
 ```c#
 DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name);
