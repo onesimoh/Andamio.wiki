@@ -2,7 +2,7 @@
 1. [[Introduction]]
 1. [[Andamio.DAO]]
   - [Basic Functionality](/Andamio/wiki/Andamio.DAO#basic-functionality)
-  - [[Custom Routing]]
-  - [[Legacy Routing]]
+  - [Query construction and searches](/Andamio/wiki/Andamio.DAO#query-construction-and-searches)
+  - [[Configuration]]
 1. [[Async]]
 1. [[Taking a look at the DynamicDictionary]]
