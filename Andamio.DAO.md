@@ -60,6 +60,12 @@ people.ForEach(person => Console.WriteLine(person.Name));
 ## Configuration
 
 ### Simple Configuration
+In this example the database connection string is resolved during **DbContext** instantiation based on name provided on the configuration file. While this approach is not as flexible and perhaps not recommended for serious applications it provides a simple example to illustrate some basic aspects of the Framework.
+
+*It is worthwhile mentioning that this approach may be extended further by providing a custom Configuration Section that can reference the name of the database connection. This technique will let you achieve a higher degree of flexibility as you will be able to change the name of the connection string without having to recompile the code.*
+
+The **DbContext** can be auto-resolved if only one is available for the executing assembly. In this case the **DbContext** is auto-resolved during execution.
+
 ```c#
 public class SampleDbContext : DbContext
 {
@@ -105,6 +111,7 @@ var people = DAO.For<Person>().Where(match => match.City == "Berlin"
 ```
 
 ### Global Connection Settings
+This example provides a higher degree of flexibility by allowing you to specify the connection globally for all DAO’s. This approach is in fact very pragmatic, if nothing else, it’s not unusual for applications of medium to large complexity to have various connections references. However, this particular approach illustrates what I consider to be a very practical use case where only once connection for the application is required. If it’s common to come across applications that require several database connections. It is also not unusual to find applications where one database connection should suffice. In this case the **DbContext** will be auto-resolved at execution time.
 
 ```c#
 DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name);
