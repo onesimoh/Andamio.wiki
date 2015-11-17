@@ -1,8 +1,7 @@
 ## Getting Started
 1. [[Introduction]]
 1. [[Andamio.DAO]]
-1. **Routing**
-  - [[Defining Routes]]
+  - [Basic Functionality](/Andamio/wiki/Andamio.DAO#basic-functionality)
   - [[Custom Routing]]
   - [[Legacy Routing]]
 1. [[Async]]
