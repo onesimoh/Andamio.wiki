@@ -101,12 +101,52 @@ public partial class PeopleDAO : EFDaoBase<Person>
 
 ```c#
 var people = DAO.For<Person>().Where(match => match.City == "Berlin" 
-  && match.Surname == "Beasley");
+    && match.Surname == "Beasley");
 ```
 
+### Global Connection Settings
 
 ```c#
 DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name);
 DAO.Configuration.CommandTimeout = 120;
 ```
+
+```c#
+public class SampleDbContext : DbContext
+{
+    #region Constructors
+    public SampleDbContext() : base()
+    {
+        Configuration.LazyLoadingEnabled = false;
+        Configuration.AutoDetectChangesEnabled = false;
+        Database.SetInitializer<SampleDbContext>(null);
+    }
+
+    #endregion
+
+    #region Model Builder
+    protected override void OnModelCreating(DbModelBuilder modelBuilder)
+    {
+        modelBuilder.Configurations.Add<Person>(new PeopleMappings());        
+        base.OnModelCreating(modelBuilder);
+    }
+
+    #endregion
+}
+
+```
+
+```c#
+var people = DAO.For<Person>().Where(match => match.Country == "Australia");
+```
+
+### Register a DbContext
+
+```c#
+DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name);
+DAO.Configuration.CommandTimeout = 120;
+DAO.Configuration.EF.RegisterDbContext<SampleDbContext>();
+```
+
+
 
