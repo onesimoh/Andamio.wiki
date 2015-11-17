@@ -150,7 +150,6 @@ var people = DAO.For<Person>().Where(match => match.Country == "Australia");
 ### Registering the DbContext
 
 ```c#
-DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name);
 DAO.Configuration.CommandTimeout = 120;
 DAO.Configuration.EF.RegisterDbContext<SampleDbContext>();
 ```
