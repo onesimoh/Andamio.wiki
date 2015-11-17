@@ -68,9 +68,9 @@ public class SampleDbContext : DbContext
     {
         Configuration.LazyLoadingEnabled = false;
         Configuration.AutoDetectChangesEnabled = false;
-        Database.SetInitializer<MusicLabelContext>(null);
-        string connection = DbConnectionStringSettings.FromName(Connection Name).ConnectionString;
-        Database.Connection.ConnectionString = connection;
+        Database.SetInitializer<SampleDbContext>(null);
+        var connectionSettings = DbConnectionStringSettings.FromName(Connection Name)
+        Database.Connection.ConnectionString = connectionSettings.ConnectionString;
     }
 
     #endregion
@@ -78,8 +78,7 @@ public class SampleDbContext : DbContext
     #region Model Builder
     protected override void OnModelCreating(DbModelBuilder modelBuilder)
     {
-        modelBuilder.Configurations.Add<Person>(new PeopleMappings());
-        
+        modelBuilder.Configurations.Add<Person>(new PeopleMappings());        
         base.OnModelCreating(modelBuilder);
     }
 
@@ -88,9 +87,25 @@ public class SampleDbContext : DbContext
 
 ```
 
+```c#
+public partial class PeopleDAO : EFDaoBase<Person>
+{
+    #region Constructors
+    public PeopleDAO() : base()
+    {
+    }
+
+    #endregion
+}
+```
+
+```c#
+var people = DAO.For<Person>().Where(match => match.City == "Berlin" && match.Surname == "Beasley");
+```
 
 
 ```c#
-DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name_);
+DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName(Connection Name);
 DAO.Configuration.CommandTimeout = 120;
 ```
+
