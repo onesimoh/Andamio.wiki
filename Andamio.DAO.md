@@ -69,8 +69,8 @@ public class SampleDbContext : DbContext
         Configuration.LazyLoadingEnabled = false;
         Configuration.AutoDetectChangesEnabled = false;
         Database.SetInitializer<SampleDbContext>(null);
-        var connectionSettings = DbConnectionStringSettings.FromName(Connection Name)
-        Database.Connection.ConnectionString = connectionSettings.ConnectionString;
+        var settings = DbConnectionStringSettings.FromName(Connection Name)
+        Database.Connection.ConnectionString = settings.ConnectionString;
     }
 
     #endregion
@@ -100,7 +100,8 @@ public partial class PeopleDAO : EFDaoBase<Person>
 ```
 
 ```c#
-var people = DAO.For<Person>().Where(match => match.City == "Berlin" && match.Surname == "Beasley");
+var people = DAO.For<Person>().Where(match => match.City == "Berlin" 
+  && match.Surname == "Beasley");
 ```
 
 
