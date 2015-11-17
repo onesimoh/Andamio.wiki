@@ -148,5 +148,43 @@ DAO.Configuration.CommandTimeout = 120;
 DAO.Configuration.EF.RegisterDbContext<SampleDbContext>();
 ```
 
+```c#
+var settings = DbConnectionStringSettings.FromName("MusicLabelDB");
+DAO.Configuration.EF.RegisterDbContext(() => new SampleDbContext(settings));
+```
+
+```c#
+public class SampleDbContext : DbContext
+{
+    #region Constructors
+    public SampleDbContext() : base()
+    {
+        Configuration.LazyLoadingEnabled = false;
+        Configuration.AutoDetectChangesEnabled = false;
+        Database.SetInitializer<SampleDbContext>(null);
+    }
+
+    public SampleDbContext(DbConnectionStringSettings settings) : this()
+    {
+        if (settings == null) throw new ArgumentNullException("settings");
+        Database.Connection.ConnectionString = settings.ConnectionString;
+    }
+
+    #endregion
+
+    #region Model Builder
+    protected override void OnModelCreating(DbModelBuilder modelBuilder)
+    {
+        modelBuilder.Configurations.Add<Person>(new PeopleMappings());        
+        base.OnModelCreating(modelBuilder);
+    }
+
+    #endregion
+}
+```
+
+
+
+
 
 
