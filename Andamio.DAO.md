@@ -58,7 +58,7 @@ people.ForEach(person => Console.WriteLine(person.Name));
 ```
 
 ## Configuration
-In this section we demonstrate various ways to configure the DAOs either globally or specifically for each Entity. Various techniques are outlined and contrasted.
+In this section we'll demonstrate various ways to configure the DAOs either globally or specifically for each Entity. Various techniques are outlined and contrasted.
 
 ### Simple Configuration
 In this example the database connection string is resolved during **DbContext** instantiation based on name provided on the configuration file. While this approach is not as flexible and perhaps not recommended for serious applications it provides a simple example to illustrate some basic aspects of the Framework.
