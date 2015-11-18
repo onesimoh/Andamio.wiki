@@ -177,10 +177,10 @@ public sealed class BandMappings : EntityTypeConfiguration<Band>
 }
 
 
-public partial class SampleDbContext : DbContext
+public partial class MusicLabelContext : DbContext
 {
     #region Constructors
-    public SampleDbContext() : base()
+    public MusicLabelContext() : base()
     {
         Configuration.LazyLoadingEnabled = false;
         Configuration.AutoDetectChangesEnabled = false;
