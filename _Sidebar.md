@@ -5,5 +5,5 @@
   - [Query construction and searches](/onesimoh/Andamio/wiki/Andamio.DAO#query-construction-and-searches)
   - [Configuration](/onesimoh/Andamio/wiki/Andamio.DAO#simple-configuration)
   - **Samples**
-      * Music Label
-      * Search & Queries  
+      * [[Sample: Music Label]]
+      * [[Sample: Search & Queries]]
