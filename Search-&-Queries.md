@@ -137,3 +137,33 @@ public partial class Person : SimpleKeyEntity<Guid>
     #endregion
 }
 ```
+
+```c#
+public partial class PeopleDbContext : DbContext
+{
+    #region Constructors
+    public PeopleDbContext() : base()
+    {
+        Configuration.LazyLoadingEnabled = false;
+        Configuration.AutoDetectChangesEnabled = false;
+        Database.SetInitializer<MusicLabelContext>(null);
+    }
+
+    public MusicLabelContext(DbConnectionStringSettings connectionStringSettings) : this()
+    {
+        if (connectionStringSettings == null) throw new ArgumentNullException("connectionStringSettings");
+        Database.Connection.ConnectionString = connectionStringSettings.ConnectionString;
+    }
+
+    #endregion
+
+    #region Model Builder
+    protected override void OnModelCreating(DbModelBuilder modelBuilder)
+    {
+        modelBuilder.Configurations.Add<Person>(new PeopleMappings());
+        base.OnModelCreating(modelBuilder);                        
+    }
+
+    #endregion
+}
+```
