@@ -25,13 +25,13 @@ public class Program
         , double? height = null)
     {
         var query = DAO.For<Person>().Query()
-        .WhereIf(!name.IsNullOrBlank(), match => match.Name.StartsWith(name))
-        .WhereIf(!surname.IsNullOrBlank(), match => match.Surname.StartsWith(surname))
-        .WhereIf(!city.IsNullOrBlank(), match => match.City.StartsWith(city))
-        .WhereIf(!country.IsNullOrBlank(), match => match.Country.StartsWith(country))
-        .WhereIf(!region.IsNullOrBlank(), match => match.Region.StartsWith(region))
-        .WhereIf(!gender.IsNullOrBlank(), match => match.Gender.Equals(gender))
-        .WhereIf(height.HasValue, match => match.Height >= height);
+          .WhereIf(!name.IsNullOrBlank(), match => match.Name.StartsWith(name))
+          .WhereIf(!surname.IsNullOrBlank(), match => match.Surname.StartsWith(surname))
+          .WhereIf(!city.IsNullOrBlank(), match => match.City.StartsWith(city))
+          .WhereIf(!country.IsNullOrBlank(), match => match.Country.StartsWith(country))
+          .WhereIf(!region.IsNullOrBlank(), match => match.Region.StartsWith(region))
+          .WhereIf(!gender.IsNullOrBlank(), match => match.Gender.Equals(gender))
+          .WhereIf(height.HasValue, match => match.Height >= height);
 
         var pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
         People people = DAO.For<Person>().Search(query
