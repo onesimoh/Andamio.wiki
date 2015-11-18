@@ -3,9 +3,15 @@ public class Program
 {
     public static void Main()
     {
-        DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName("MusicLabelDB");
+        DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName("PeopleDB");
         DAO.Configuration.CommandTimeout = 120;
-        DAO.Configuration.EF.RegisterDbContext<MusicLabelContext>();
+        DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>();
+
+        SearchPeople(10, 1, region: "AN", height: 6.0);
+        SearchPeople(10, 1, city: "Berlin");
+        SearchPeople(10, 1, surname: "Brooks");
+        SearchPeople(10, 1, country: "United Kingdom");
+        SearchPeople(10, 1, gender: "Male");
     }
 
     public static People SearchPeople(int pageSize
