@@ -149,7 +149,7 @@ public partial class PeopleDbContext : DbContext
         Database.SetInitializer<MusicLabelContext>(null);
     }
 
-    public MusicLabelContext(DbConnectionStringSettings connectionStringSettings) : this()
+    public PeopleDbContext(DbConnectionStringSettings connectionStringSettings) : this()
     {
         if (connectionStringSettings == null) throw new ArgumentNullException("connectionStringSettings");
         Database.Connection.ConnectionString = connectionStringSettings.ConnectionString;
