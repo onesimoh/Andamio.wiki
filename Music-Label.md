@@ -187,7 +187,7 @@ public partial class MusicLabelContext : DbContext
         Database.SetInitializer<SampleDbContext>(null);
     }
 
-    public SampleDbContext(DbConnectionStringSettings connectionStringSettings) : this()
+    public MusicLabelContext(DbConnectionStringSettings connectionStringSettings) : this()
     {
         if (connectionStringSettings == null) throw new ArgumentNullException("connectionStringSettings");
         Database.Connection.ConnectionString = connectionStringSettings.ConnectionString;
