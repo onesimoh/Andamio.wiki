@@ -30,6 +30,8 @@ DAO.For<Person>().WithKey(Guid.Parse("8EDF03C9-5A73-BAD0-90ED-AAC539368363"));
 ```c#
 DAO.For<Person>().Entity(person).GetRelated<Person>(e => e.Family);
 ```
+*See section on [Defining Relationships](/onesimoh/Andamio/wiki/Andamio.DAO#defining-relationships) for more details.*
+
 **Deleting an entity**
 ```c#
 DAO.For<Person>().Delete(person)
