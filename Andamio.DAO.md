@@ -26,13 +26,16 @@ DAO.For<Person>().Single(match => match.Surname == “Daniels”);
 ```c#
 DAO.For<Person>().WithKey(Guid.Parse("8EDF03C9-5A73-BAD0-90ED-AAC539368363"));
 ```
+**Retrieving related Entities**
+```c#
+DAO.For<Person>().Entity(person).GetRelated<Person>(e => e.Family);
+```
 **Deleting an entity**
 ```c#
 DAO.For<Person>().Delete(person)
 ```
 
 ## Query construction and searches
-
 Andamio.DAO allows you to build a data query from specified criteria. This functionality can be leveraged to provide advanced search capabilities in your code. Query construction will also allow for pagination and provide all the calculations for you regarding total number of pages and total results.
 
 ```c#
