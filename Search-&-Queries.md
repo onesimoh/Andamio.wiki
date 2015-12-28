@@ -247,12 +247,12 @@ public class Program
 {
     public static void Main()
     {
-            DAO.Configuration.CommandTimeout = 120;
-            var connectionString = DbConnectionStringSettings.FromName("PeopleDB");
-            DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>(connectionString);
+        DAO.Configuration.CommandTimeout = 120;
+        var connectionString = DbConnectionStringSettings.FromName("PeopleDB");
+        DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>(connectionString);
 
-            var people = DAO.For<Person>().Many(match => match.City == "Berlin" && match.Surname == "Beasley");
-            people.ForEach(person => System.Console.WriteLine(person.Name));
+        var people = DAO.For<Person>().Many(match => match.City == "Berlin" && match.Surname == "Beasley");
+        people.ForEach(person => Console.WriteLine(person.Name));
     }
 }
 ```
