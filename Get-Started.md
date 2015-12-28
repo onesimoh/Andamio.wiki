@@ -106,8 +106,73 @@ Replace App.config with the following Xml configuration. Make sure to replace **
 ```
 
 
-
 **Step 4**
+
+Add a .cs file named **Person.cs** and add the following code.
+
+```c#
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using Andamio.Data.Entities;
+
+namespace <your namespace>
+{
+    #region Collection
+    public partial class People : EntityCollection<Person, Guid>
+    {
+        #region Constructors
+        public People() : base()
+        {
+        }
+
+        public People(IEnumerable<Person> people)
+            : base(people)
+        {
+        }
+
+        #endregion
+
+        #region Conversion
+        public static implicit operator People(List<Person> people)
+        {
+            return new People(people);
+        }
+
+        #endregion
+    }
+
+    #endregion
+
+
+    [DebuggerDisplay("{Name}")]
+    public partial class Person : SimpleKeyEntity<Guid>
+    {
+        #region Constructor
+        public Person() : base()
+        {
+        }
+
+        #endregion
+
+        #region Properties
+        public string Name { get; set; }
+        public string Surname { get; set; }
+        public string City { get; set; }
+        public string Country { get; set; }
+        public string Region { get; set; }
+        public int Age { get; set; }
+        public string Gender { get; set; }
+        public double Height { get; set; }
+
+        #endregion
+    }
+}
+
+```
+
+**Step 5**
 
 Add a new .cs file named **PeopleDbContext.cs** and add the following code.
 
@@ -189,71 +254,7 @@ namespace <your namespace>
 ```
 
 
-**Step 5**
 
-Add a .cs file named **Person.cs** and add the following code.
-
-```c#
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using Andamio.Data.Entities;
-
-namespace <your namespace>
-{
-    #region Collection
-    public partial class People : EntityCollection<Person, Guid>
-    {
-        #region Constructors
-        public People() : base()
-        {
-        }
-
-        public People(IEnumerable<Person> people)
-            : base(people)
-        {
-        }
-
-        #endregion
-
-        #region Conversion
-        public static implicit operator People(List<Person> people)
-        {
-            return new People(people);
-        }
-
-        #endregion
-    }
-
-    #endregion
-
-
-    [DebuggerDisplay("{Name}")]
-    public partial class Person : SimpleKeyEntity<Guid>
-    {
-        #region Constructor
-        public Person() : base()
-        {
-        }
-
-        #endregion
-
-        #region Properties
-        public string Name { get; set; }
-        public string Surname { get; set; }
-        public string City { get; set; }
-        public string Country { get; set; }
-        public string Region { get; set; }
-        public int Age { get; set; }
-        public string Gender { get; set; }
-        public double Height { get; set; }
-
-        #endregion
-    }
-}
-
-```
 
 
 **Step 6**
