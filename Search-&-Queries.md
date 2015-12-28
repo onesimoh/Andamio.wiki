@@ -1,4 +1,6 @@
 ### Download from Nuget
+https://docs.nuget.org/consume/package-manager-console
+
 Install-Package Andamio.DAO
 
 
