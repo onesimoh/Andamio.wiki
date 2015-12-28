@@ -79,9 +79,9 @@ GO
 ```
 
 
-**Step 2**
+**Step 3**
 
-Replace App.config with the following Xml configuration. Make sure to replace ***<source>*** and <database> with your SQL Server instance and database respectively.
+Replace App.config with the following Xml configuration. Make sure to replace ***source*** and ***database*** with your SQL Server instance and database respectively.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -107,7 +107,9 @@ Replace App.config with the following Xml configuration. Make sure to replace **
 
 
 
-**Step 3**
+**Step 4**
+
+Add a new .cs file named **PeopleDbContext.cs** and add the following code.
 
 ```c#
 using System;
@@ -186,7 +188,10 @@ namespace <your namespace>
 
 ```
 
-**Step 3**
+
+**Step 5**
+
+Add a .cs file named **Person.cs** and add the following code.
 
 ```c#
 using System;
@@ -251,7 +256,9 @@ namespace <your namespace>
 ```
 
 
-**Step 4**
+**Step 6**
+
+Add the following code inside **Program.cs**.
 ```c#
 using System;
 using System.Linq;
