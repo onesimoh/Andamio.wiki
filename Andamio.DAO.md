@@ -378,7 +378,7 @@ public partial class PeopleDAO : EFDaoBase<Person>
 ```
 
 ```c#
-var people = DAO.For<Person>().Where(match => match.City == "Berlin" 
+var people = DAO.For<Person>().Many(match => match.City == "Berlin" 
     && match.Surname == "Beasley");
 ```
 
@@ -416,7 +416,7 @@ public class SampleDbContext : DbContext
 ```
 
 ```c#
-var people = DAO.For<Person>().Where(match => match.Country == "Australia");
+var people = DAO.For<Person>().Many(match => match.Country == "Australia");
 ```
 
 ### Registering the DbContext
