@@ -6,5 +6,5 @@
   - [Defining Relationships](/onesimoh/Andamio/wiki/Andamio.DAO#defining-relationships)
   - [Configuration](/onesimoh/Andamio/wiki/Andamio.DAO#simple-configuration)
   - **Samples**
-      * [[Music Label]]
       * [[Search & Queries]]
+      * [[Music Label]]
