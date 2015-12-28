@@ -8,6 +8,12 @@ Each Table or View in the database is mapped to a Data Entity in the Domain Mode
 
 Andamio.DAO is designed to support all types of data cardinality, relationships can be established as one-to-one, one-to-many, or many-to-many. In addition, the state of a particular relationship may be interrogated to determine if it might be stale and needs reloading or if it needs to be retrieved from storage.
 
+### Install
+```
+PM> Install-Package Andamio.DAO
+```
+For instructions on using NuGet see this [Tutorial](https://docs.nuget.org/consume/package-manager-console).
+
 ### Basic Functionality
 
 **Retrieving all Entities**
