@@ -1,33 +1,14 @@
 **Step 1**
-**Download from NuGet**
 
+Create a C# Console Application and Download **Andamio.DAO** from NuGet. For instructions on using NuGet see this [Tutorial](https://docs.nuget.org/consume/package-manager-console).
 ```
 PM> Install-Package Andamio.DAO
 ```
-https://docs.nuget.org/consume/package-manager-console
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <configSections>
-    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
-  </configSections>
-  <connectionStrings>
-    <clear />    
-    <add name="PeopleDB" connectionString="Data Source=<source>;Initial Catalog=<database>;Integrated Security=SSPI;Persist Security Info=false" providerName="System.Data.SqlClient" />
-  </connectionStrings>
-  <startup>
-    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5.1" />
-  </startup>
-  <entityFramework>
-    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework" />
-    <providers>
-      <provider invariantName="System.Data.SqlClient" type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer" />
-    </providers>
-  </entityFramework>
-</configuration>
-```
-**Step 3**
+
+**Step 2**
+
+Run the following SQL Script against your database.
 ```sql
 CREATE TABLE [dbo].[People] (
     [ID] uniqueidentifier NOT NULL,
@@ -97,7 +78,38 @@ INSERT INTO [dbo].[People]([ID], [Name], [Surname], [City], [Country], [Region],
 GO
 ```
 
+
 **Step 3**
+
+Replace App.config with the following Xml configuration. Make sure to replace ***source*** and ***database*** with your SQL Server instance and database respectively.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <configSections>
+    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+  </configSections>
+  <connectionStrings>
+    <clear />    
+    <add name="PeopleDB" connectionString="Data Source=<source>;Initial Catalog=<database>;Integrated Security=SSPI;Persist Security Info=false" providerName="System.Data.SqlClient" />
+  </connectionStrings>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5.1" />
+  </startup>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework" />
+    <providers>
+      <provider invariantName="System.Data.SqlClient" type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer" />
+    </providers>
+  </entityFramework>
+</configuration>
+```
+
+
+
+**Step 4**
+
+Add a new .cs file named **PeopleDbContext.cs** and add the following code.
 
 ```c#
 using System;
@@ -176,7 +188,10 @@ namespace <your namespace>
 
 ```
 
-**Step 3**
+
+**Step 5**
+
+Add a .cs file named **Person.cs** and add the following code.
 
 ```c#
 using System;
@@ -241,7 +256,9 @@ namespace <your namespace>
 ```
 
 
-**Step 4**
+**Step 6**
+
+Add the following code inside **Program.cs**.
 ```c#
 using System;
 using System.Linq;
@@ -257,12 +274,47 @@ namespace <your namespace>
             var connectionString = DbConnectionStringSettings.FromName("PeopleDB");
             DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>(connectionString);
 
-            var people = DAO.For<Person>().Many(match => match.City == "Berlin" 
-                && match.Surname == "Beasley");
-            people.ForEach(person => System.Console.WriteLine(person.Name));
+            SearchPeople(pageSize: 10, pageIndex: 1, region: "AN", height: 6.0);
+            SearchPeople(pageSize: 10, pageIndex: 1, city: "Berlin");
+            SearchPeople(pageSize: 10, pageIndex: 1, surname: "Brooks");
+            SearchPeople(pageSize: 10, pageIndex: 1, country: "United Kingdom");
+            SearchPeople(pageSize: 10, pageIndex: 1, gender: "Male");
+        }
+
+        static People SearchPeople(int pageSize
+            , int pageIndex
+            , string name = null
+            , string surname = null
+            , string city = null
+            , string country = null
+            , string region = null
+            , string gender = null
+            , double? height = null)
+        {
+            var query = DAO.For<Person>().Query()
+              .WhereIf(!name.IsNullOrBlank(), match => match.Name.StartsWith(name))
+              .WhereIf(!surname.IsNullOrBlank(), match => match.Surname.StartsWith(surname))
+              .WhereIf(!city.IsNullOrBlank(), match => match.City.StartsWith(city))
+              .WhereIf(!country.IsNullOrBlank(), match => match.Country.StartsWith(country))
+              .WhereIf(!region.IsNullOrBlank(), match => match.Region.StartsWith(region))
+              .WhereIf(!gender.IsNullOrBlank(), match => match.Gender.Equals(gender))
+              .WhereIf(height.HasValue, match => match.Height >= height);
+
+            var pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
+            People people = DAO.For<Person>().Search(query
+                , p => p.Surname
+                , pageSettings);
+
+            Console.WriteLine("Total-Count: {0}", pageSettings.TotalCount);
+            Console.WriteLine("Index-Start: {0}", pageSettings.IndexStart);
+            Console.WriteLine("Index-End: {0}", pageSettings.IndexEnd);
+            Console.WriteLine("Page-Count: {0}", pageSettings.PageCount);
+            Console.WriteLine("Skip: {0}", pageSettings.Skip);
+
+            people.ForEach(person => Console.WriteLine(person.Name));
+
+            return people;
         }
     }
 }
 ```
-
-
