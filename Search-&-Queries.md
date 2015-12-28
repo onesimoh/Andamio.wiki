@@ -1,3 +1,4 @@
+**Step 1**
 **Download from NuGet**
 
 ```
@@ -5,7 +6,28 @@ PM> Install-Package Andamio.DAO
 ```
 https://docs.nuget.org/consume/package-manager-console
 
-**Step 2**
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <configSections>
+    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+  </configSections>
+  <connectionStrings>
+    <clear />    
+    <add name="PeopleDB" connectionString="Data Source=<source>;Initial Catalog=<database>;Integrated Security=SSPI;Persist Security Info=false" providerName="System.Data.SqlClient" />
+  </connectionStrings>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5.1" />
+  </startup>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework" />
+    <providers>
+      <provider invariantName="System.Data.SqlClient" type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer" />
+    </providers>
+  </entityFramework>
+</configuration>
+```
+**Step 3**
 ```sql
 CREATE TABLE [dbo].[People] (
     [ID] uniqueidentifier NOT NULL,
