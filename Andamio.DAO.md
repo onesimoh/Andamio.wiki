@@ -77,6 +77,7 @@ Relationships that support the various cardinality types may be defined for the 
 By defining a Relationship you can load the Related Entities, interrogate whether the Related Entities have been Loaded or Assigned, and manage and traverse through the Related Entities in both directions returning an Entity Reference if the multiplicity is *anything?-to-one* or a Collection if the multiplicity is *anything?-to-many*.
 
 *The code excerpts below are based on the Music Label example.*
+
 _For more details see [[Music Label]] section under Samples._
 
 ###Many-to-Many
