@@ -79,11 +79,7 @@ GO
 
 ```c#
 using System;
-using System.Collections.Generic;
 using System.Data.Entity;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Data.Entity.ModelConfiguration;
 using Andamio.Data.Access;
 
@@ -93,21 +89,12 @@ namespace <your namespace>
     public partial class PeopleDbContext : DbContext
     {
         #region Constructors
-        public PeopleDbContext()
-            : base()
+        public PeopleDbContext() : base()
         {
             Configuration.LazyLoadingEnabled = false;
             Configuration.AutoDetectChangesEnabled = false;
             Database.SetInitializer<PeopleDbContext>(null);
         }
-
-        public PeopleDbContext(DbConnectionStringSettings connectionStringSettings)
-            : this()
-        {
-            if (connectionStringSettings == null) throw new ArgumentNullException("connectionStringSettings");
-            Database.Connection.ConnectionString = connectionStringSettings.ConnectionString;
-        }
-
         #endregion
 
         #region Model Builder
@@ -155,8 +142,7 @@ namespace <your namespace>
     public partial class PeopleDAO : EFDaoBase<Person>
     {
         #region Constructors
-        public PeopleDAO()
-            : base()
+        public PeopleDAO() : base()
         {
         }
 
@@ -175,8 +161,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Andamio.Data.Entities;
 
 namespace <your namespace>
@@ -185,8 +169,7 @@ namespace <your namespace>
     public partial class People : EntityCollection<Person, Guid>
     {
         #region Constructors
-        public People()
-            : base()
+        public People() : base()
         {
         }
 
@@ -213,8 +196,7 @@ namespace <your namespace>
     public partial class Person : SimpleKeyEntity<Guid>
     {
         #region Constructor
-        public Person()
-            : base()
+        public Person() : base()
         {
         }
 
@@ -243,50 +225,12 @@ public class Program
 {
     public static void Main()
     {
-        DAO.Configuration.ConnectionStringSettings = DbConnectionStringSettings.FromName("PeopleDB");
-        DAO.Configuration.CommandTimeout = 120;
-        DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>();
+            DAO.Configuration.CommandTimeout = 120;
+            var connectionString = DbConnectionStringSettings.FromName("PeopleDB");
+            DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>(connectionString);
 
-        SearchPeople(10, 1, region: "AN", height: 6.0);
-        SearchPeople(10, 1, city: "Berlin");
-        SearchPeople(10, 1, surname: "Brooks");
-        SearchPeople(10, 1, country: "United Kingdom");
-        SearchPeople(10, 1, gender: "Male");
-    }
-
-    public static People SearchPeople(int pageSize
-        , int pageIndex
-        , string name = null
-        , string surname = null
-        , string city = null
-        , string country = null
-        , string region = null
-        , string gender = null
-        , double? height = null)
-    {
-        var query = DAO.For<Person>().Query()
-          .WhereIf(!name.IsNullOrBlank(), match => match.Name.StartsWith(name))
-          .WhereIf(!surname.IsNullOrBlank(), match => match.Surname.StartsWith(surname))
-          .WhereIf(!city.IsNullOrBlank(), match => match.City.StartsWith(city))
-          .WhereIf(!country.IsNullOrBlank(), match => match.Country.StartsWith(country))
-          .WhereIf(!region.IsNullOrBlank(), match => match.Region.StartsWith(region))
-          .WhereIf(!gender.IsNullOrBlank(), match => match.Gender.Equals(gender))
-          .WhereIf(height.HasValue, match => match.Height >= height);
-
-        var pageSettings = new SearchPageSettings(pageSize: 10, pageIndex: 1);
-        People people = DAO.For<Person>().Search(query
-            , p => p.Surname
-            , pageSettings);
-
-        Console.WriteLine("Total-Count: {0}", pageSettings.TotalCount);
-        Console.WriteLine("Index-Start: {0}", pageSettings.IndexStart);
-        Console.WriteLine("Index-End: {0}", pageSettings.IndexEnd);
-        Console.WriteLine("Page-Count: {0}", pageSettings.PageCount);
-        Console.WriteLine("Skip: {0}", pageSettings.Skip);
-
-        people.ForEach(person => Console.WriteLine(person.Name));
-
-        return people;
+            var people = DAO.For<Person>().Many(match => match.City == "Berlin" && match.Surname == "Beasley");
+            people.ForEach(person => System.Console.WriteLine(person.Name));
     }
 }
 ```
