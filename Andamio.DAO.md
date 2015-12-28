@@ -42,6 +42,8 @@ DAO.For<Person>().Entity(person).GetRelated<Person>(e => e.Family);
 ```c#
 DAO.For<Person>().Delete(person)
 ```
+_For more details see [[Get Started]] section under Samples._
+
 
 ## Query construction and searches
 Andamio.DAO allows you to build a data query from specified criteria. This functionality can be leveraged to provide advanced search capabilities in your code. Query construction will also allow for pagination and provide all the calculations for you regarding total number of pages and total results.
@@ -67,6 +69,7 @@ Console.WriteLine("Skip: {0}", pageSettings.Skip);
 
 people.ForEach(person => Console.WriteLine(person.Name));
 ```
+_For more details see [[Search & Queries]] section under Samples._
 
 ##Defining Relationships
 Relationships that support the various cardinality types may be defined for the Domain Model. A single Entity may be associated to any number of other Entities usually in three different ways: *one-to-one, one-to-many, or many-to-many*. The various relationships between the Entities in our Domain Model then define the [Entity Relationship Model](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model).
@@ -74,6 +77,7 @@ Relationships that support the various cardinality types may be defined for the 
 By defining a Relationship you can load the Related Entities, interrogate whether the Related Entities have been Loaded or Assigned, and manage and traverse through the Related Entities in both directions returning an Entity Reference if the multiplicity is *anything?-to-one* or a Collection if the multiplicity is *anything?-to-many*.
 
 *The code excerpts below are based on the Music Label example.*
+_For more details see [[Music Label]] section under Samples._
 
 ###Many-to-Many
 Andamio.DAO encourages the use of *type-safe* collections. In the long term this approach will allow for greater flexibility and consistency across your code base. 
@@ -521,6 +525,5 @@ DAO.Configuration.EF.RegisterDbContext<SampleDbContext>();
 var settings = DbConnectionStringSettings.FromName(Connection Name);
 DAO.Configuration.For<Person>().BindTo<PeopleDAO>(settings);
 ```
-
 
 
