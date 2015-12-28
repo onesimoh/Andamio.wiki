@@ -243,16 +243,24 @@ namespace <your namespace>
 
 **Step 4**
 ```c#
-public class Program
-{
-    public static void Main()
-    {
-        DAO.Configuration.CommandTimeout = 120;
-        var connectionString = DbConnectionStringSettings.FromName("PeopleDB");
-        DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>(connectionString);
+using System;
+using System.Linq;
+using Andamio.Data.Access;
 
-        var people = DAO.For<Person>().Many(match => match.City == "Berlin" && match.Surname == "Beasley");
-        people.ForEach(person => Console.WriteLine(person.Name));
+namespace <your namespace>
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            DAO.Configuration.CommandTimeout = 120;
+            var connectionString = DbConnectionStringSettings.FromName("PeopleDB");
+            DAO.Configuration.EF.RegisterDbContext<PeopleDbContext>(connectionString);
+
+            var people = DAO.For<Person>().Many(match => match.City == "Berlin" 
+                && match.Surname == "Beasley");
+            people.ForEach(person => System.Console.WriteLine(person.Name));
+        }
     }
 }
 ```
