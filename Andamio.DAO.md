@@ -1,5 +1,3 @@
-Andamio.DAO is a data framework that strives to be agnostic but for for the time being only supports Entity Framework; however, additional development efforts may be incurred to support other ORMs such as NHibernate.
-
 Andamio.DAO is based on the [Data Access Objects (DAO)](http://en.wikipedia.org/wiki/Data_access_object) pattern and it provides an abstraction over data manipulation to handle all SCRUDL operations in a Fluent approach in a manner that subscribes to the [Single Responsibility Principle](http://en.wikipedia.org/wiki/Single_responsibility_principle), which helps eliminate some of the guessing that may take place when deciding where to implement certain functionality by defining clear [Separation of Concerns (SoC)](http://en.wikipedia.org/wiki/Separation_of_concerns). 
 
 Each Table or View in the database is mapped to a Data Entity in the Domain Model that describes the attributes and relationships defined in the Data Model. The Data Entity is exclusively managed by the DAO where each DAO is responsible for one and only one Entity in the Domain Model which in turn is mapped to one and only one Table or View in the Data Model. 
@@ -34,7 +32,7 @@ DAO.For<Person>().WithKey(Guid.Parse("8EDF03C9-5A73-BAD0-90ED-AAC539368363"));
 ```
 **Retrieving related Entities**
 ```c#
-DAO.For<Person>().Entity(person).GetRelated<Person>(e => e.Family);
+DAO.For<Person>(person).Related<Person>(e => e.Family);
 ```
 *See section on [Defining Relationships](/onesimoh/Andamio/wiki/Andamio.DAO#defining-relationships) for more details.*
 
@@ -110,7 +108,7 @@ public partial class Artists : EntityCollection<Artist, Guid>
 We then can establish the *many-to-many* relationship between Bands and Artists. Note how upon Loading the collection the following piece of code will execute retrieving the Artists related to the current Band.
 
 ```c#
-Artists = DAO.For<Band>().Entity(this).GetRelated<Artist>(e => e.Artists).ToList()
+Artists = DAO.For<Band>(this).Related<Artist>(e => e.Artists).ToList()
 ```
 ```c#
 public partial class Band : SimpleKeyEntity<Guid>
@@ -138,7 +136,7 @@ public partial class Band : SimpleKeyEntity<Guid>
     {            
         _Artists.Loaded += delegate(object sender, EventArgs eventArgs)
         {
-            Artists = DAO.For<Band>().Entity(this).GetRelated<Artist>(e => e.Artists).ToList();
+            Artists = DAO.For<Band>(this).Related<Artist>(e => e.Artists).ToList();
         };
     }
 
@@ -212,7 +210,7 @@ public partial class Band : SimpleKeyEntity<Guid>
     {            
         _Albums.Loaded += (sender, eventArgs) =>
         {
-            Albums = DAO.For<Band>().Entity(this).GetRelated<Album>(e => e.Albums).ToList();
+            Albums = DAO.For<Band>(this).Related<Album>(e => e.Albums).ToList();
             OnAlbumsLoad(sender, eventArgs);
         };
         _Albums.ItemInserted += (sender, eventArgs) =>
