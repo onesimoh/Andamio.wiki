@@ -69,5 +69,4 @@ people.ForEach(person => Console.WriteLine(person.Name));
 ```
 _For more details see [[Search & Queries]] section under Samples._
 
-
-
+[Next - Defining Relationships >>](Defining Relationships)
